@@ -1,0 +1,52 @@
+hydra:
+  run:
+    dir: ${results_path}
+
+defaults:
+  - _self_
+  - arch: yet_simple_cnn
+  - override hydra/job_logging: colorlog
+  - override hydra/hydra_logging: colorlog
+
+
+verbose: True
+gpu_ids: [0]
+
+run: train
+results_path: /home/adelacalle/results/DeepAmplitudeSwing/data7
+saved_models_path: ${results_path}/models
+training_mode: from_scratch #from_pretrained # from_scratch # resume_training
+ckpt_path: ${saved_models_path}/last-v17.ckpt
+pth_path: ${saved_models_path}/data7_3fc_100.pth
+
+dataset:
+  path: /home/adelacalle/data/DeepAmplitudeSwing/data7
+  input_channels: 3
+  output_channels: 1
+  batch_size: 128
+  num_workers: 8
+
+model:
+  mixed_precision: True
+  epochs: 10000
+  loss:
+    name: mse
+    reduction: mean
+  optimizer:
+    name: radam
+    learning_rate: 3.0e-4
+    weight_decay: 0.0
+    momentum: 0.9
+    nesterov: True
+    scheduler:
+    exponential_decay: 0.989
+
+logger:
+  name: [tensorboard, wandb]
+  log_training_images: False
+  log_val_images: True
+  display_training_steps: 50
+  images_training_steps: 1000
+  images_val_freq: 1
+  log_graph: False
+  profiler: none

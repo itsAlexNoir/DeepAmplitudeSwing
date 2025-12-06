@@ -1,0 +1,2 @@
+name: efficientnet
+base_model: google/efficientnet-b0

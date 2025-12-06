@@ -1,0 +1,2 @@
+name: resnet
+base_model: microsoft/resnet-18
